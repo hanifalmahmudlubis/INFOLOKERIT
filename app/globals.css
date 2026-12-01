@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Formal: Playfair Display (serif) untuk logo & judul bagian · Plus Jakarta Sans untuk headline & teks */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* Palet cokelat (gambar referensi 4) — tanpa hijau */
+  --color-ink: #291c0e; /* espresso */
+  --color-ink-soft: #3a2818;
+  --color-accent-deep: #4a2f24; /* cokelat tua — aksi utama */
+  --color-accent: #6e473b; /* cocoa */
+  --color-cocoa: #6e473b;
+  --color-taupe: #a78d78;
+  --color-greige: #beb5a9;
+  --color-cream: #e1d4c2;
+
+  --color-page: #f6f1ea;
+  --color-line: #e6dccf;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e1d4c2;
+  color: #291c0e;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #f6f1ea,
+      0 0 0 4px #6e473b;
+  }
+}
+@utility focus-ring-dark {
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #291c0e,
+      0 0 0 4px #e1d4c2;
+  }
+}
+
+/* Gradasi cokelat tua → cocoa → taupe */
+@utility bg-earth-gradient {
+  background-image: linear-gradient(120deg, #291c0e 0%, #4a2f24 38%, #6e473b 72%, #a78d78 100%);
+}
+@utility text-earth-gradient {
+  background-image: linear-gradient(100deg, #4a2f24 0%, #6e473b 55%, #a78d78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Teks headline hero: putih → krem → taupe, seperti nama di referensi */
+@utility text-cream-gradient {
+  background-image: linear-gradient(90deg, #ffffff 0%, #f3ebe0 40%, #e1d4c2 70%, #c7ab92 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Hero gelap: espresso dengan sorot cahaya hangat di tengah */
+@utility bg-hero-dark {
+  background-color: #1a120a;
+  background-image:
+    radial-gradient(42rem 30rem at 50% 42%, rgb(110 71 59 / 0.45), transparent 70%),
+    radial-gradient(70rem 40rem at 50% 120%, rgb(167 141 120 / 0.18), transparent 70%),
+    linear-gradient(180deg, #1a120a 0%, #291c0e 100%);
+}
+/* Halaman sekunder: krem terang */
+@utility bg-hero-gradient {
+  background-image:
+    radial-gradient(60rem 40rem at 85% 20%, rgb(190 181 169 / 0.5), transparent 65%),
+    linear-gradient(180deg, #f6f1ea 0%, #efe6da 100%);
+}
+@utility bg-footer-gradient {
+  background-image: linear-gradient(160deg, #1a120a 0%, #291c0e 50%, #4a2f24 120%);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(60%); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+/* Teks raksasa latar hero bergerak horizontal tanpa putus */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+/* Titik di indikator scroll (mouse) */
+@keyframes scroll-dot {
+  0% { opacity: 0; transform: translateY(-4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@utility anim-rise {
+  animation: rise 800ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@utility anim-pop {
+  animation: pop 800ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@utility anim-item {
+  animation: item-in 550ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@utility anim-line {
+  animation: line-up 1000ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@utility anim-word {
+  animation: word-in 600ms var(--ease-out-soft) both;
+}
+@utility anim-drop {
+  animation: drop 200ms var(--ease-out-soft) both;
+  transform-origin: top;
+}
+@utility anim-marquee {
+  animation: marquee 60s linear infinite;
+}
+@utility anim-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+@utility anim-glow {
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+@utility caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Muncul saat di-scroll — hanya disembunyikan bila JS aktif. */
+@media (scripting: enabled) {
+  .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.reveal {
+  transition:
+    opacity 900ms var(--ease-out-soft),
+    transform 900ms var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+
+.font-serif {
+  font-variant-numeric: lining-nums;
+}
+
+dialog.sheet[open] {
+  animation: sheet-up 340ms var(--ease-out-soft);
+}
+dialog.sheet[open]::backdrop {
+  animation: fade 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal:not(.is-in) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

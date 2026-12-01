@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# data salinan untuk browser (dibuat otomatis oleh scripts/copy-public-data.mjs dari /data)
+public/data/
+
+# env & secrets — JANGAN di-commit
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.log
+.vercel
+graphify-out/
+
+# lowongan DEMO untuk pratinjau lokal — jangan di-commit / diterbitkan
+data/manual-jobs.sample.xlsx

@@ -1,0 +1,49 @@
+name: Sync lowongan
+
+on:
+  schedule:
+    # Setiap 6 jam di menit ke-17 (hindari :00 yang padat; aman untuk batas 4x/hari Remotive).
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-jobs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit test fetcher & filter
+        run: npm test
+
+      - name: Fetch, normalisasi, dedup, prune
+        id: fetch
+        # Exit 1 hanya bila SEMUA sumber gagal → GitHub otomatis mengirim email notifikasi.
+        run: node scripts/fetch-jobs.mjs
+
+      - name: Commit data (hanya jika berubah)
+        if: steps.fetch.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+            exit 0
+          fi
+          git commit -m "chore(data): sync lowongan $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
