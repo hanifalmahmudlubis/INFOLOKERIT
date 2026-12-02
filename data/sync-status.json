@@ -1,10 +1,70 @@
 {
-  "last_sync": "2026-12-01T09:21:36Z",
+  "last_sync": "2026-12-02T10:56:37Z",
   "overall": "ok",
-  "total_jobs": 353,
-  "removed_expired": 0,
-  "removed_duplicates": 0,
+  "total_jobs": 597,
+  "removed_expired": 25,
+  "removed_duplicates": 3,
   "sources": {
+    "remotive": {
+      "name": "Remotive",
+      "status": "ok",
+      "fetched": 16,
+      "it_jobs": 6,
+      "skipped": 10,
+      "new": 6,
+      "updated": 0,
+      "last_success": "2026-12-02T10:56:37Z",
+      "error": null,
+      "active": 6
+    },
+    "remoteok": {
+      "name": "Remote OK",
+      "status": "ok",
+      "fetched": 100,
+      "it_jobs": 35,
+      "skipped": 65,
+      "new": 35,
+      "updated": 0,
+      "last_success": "2026-12-02T10:56:37Z",
+      "error": null,
+      "active": 35
+    },
+    "arbeitnow": {
+      "name": "Arbeitnow",
+      "status": "ok",
+      "fetched": 900,
+      "it_jobs": 169,
+      "skipped": 731,
+      "new": 151,
+      "updated": 10,
+      "last_success": "2026-12-02T10:56:37Z",
+      "error": null,
+      "active": 324
+    },
+    "jobicy": {
+      "name": "Jobicy",
+      "status": "ok",
+      "fetched": 100,
+      "it_jobs": 28,
+      "skipped": 72,
+      "new": 28,
+      "updated": 0,
+      "last_success": "2026-12-02T10:56:37Z",
+      "error": null,
+      "active": 58
+    },
+    "himalayas": {
+      "name": "Himalayas",
+      "status": "ok",
+      "fetched": 384,
+      "it_jobs": 148,
+      "skipped": 236,
+      "new": 52,
+      "updated": 0,
+      "last_success": "2026-12-02T10:56:37Z",
+      "error": null,
+      "active": 174
+    },
     "manual": {
       "name": "Curated",
       "status": "ok",
@@ -13,45 +73,9 @@
       "skipped": 0,
       "new": 0,
       "updated": 0,
-      "last_success": "2026-12-01T09:21:36Z",
+      "last_success": "2026-12-02T10:56:37Z",
       "error": null,
       "active": 0
-    },
-    "arbeitnow": {
-      "name": "Arbeitnow",
-      "status": "ok",
-      "fetched": 900,
-      "it_jobs": 178,
-      "skipped": 722,
-      "new": 0,
-      "updated": 0,
-      "last_success": "2026-12-01T09:15:10Z",
-      "error": null,
-      "active": 176
-    },
-    "jobicy": {
-      "name": "Jobicy",
-      "status": "ok",
-      "fetched": 100,
-      "it_jobs": 30,
-      "skipped": 70,
-      "new": 0,
-      "updated": 0,
-      "last_success": "2026-12-01T09:15:10Z",
-      "error": null,
-      "active": 30
-    },
-    "himalayas": {
-      "name": "Himalayas",
-      "status": "ok",
-      "fetched": 391,
-      "it_jobs": 154,
-      "skipped": 237,
-      "new": 0,
-      "updated": 0,
-      "last_success": "2026-12-01T09:15:10Z",
-      "error": null,
-      "active": 147
     }
   }
 }
