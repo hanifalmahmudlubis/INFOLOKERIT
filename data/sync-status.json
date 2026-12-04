@@ -1,19 +1,19 @@
 {
-  "last_sync": "2026-12-04T09:42:53Z",
+  "last_sync": "2026-12-04T20:54:54Z",
   "overall": "ok",
-  "total_jobs": 1022,
-  "removed_expired": 24,
-  "removed_duplicates": 5,
+  "total_jobs": 1157,
+  "removed_expired": 25,
+  "removed_duplicates": 2,
   "sources": {
     "remotive": {
       "name": "Remotive",
       "status": "ok",
-      "fetched": 15,
+      "fetched": 16,
       "it_jobs": 6,
-      "skipped": 9,
+      "skipped": 10,
       "new": 0,
       "updated": 0,
-      "last_success": "2026-12-04T09:42:53Z",
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
       "active": 6
     },
@@ -23,23 +23,23 @@
       "fetched": 100,
       "it_jobs": 27,
       "skipped": 73,
-      "new": 11,
-      "updated": 16,
-      "last_success": "2026-12-04T09:42:53Z",
+      "new": 2,
+      "updated": 25,
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
-      "active": 59
+      "active": 61
     },
     "arbeitnow": {
       "name": "Arbeitnow",
       "status": "ok",
       "fetched": 900,
-      "it_jobs": 155,
-      "skipped": 745,
-      "new": 88,
-      "updated": 38,
-      "last_success": "2026-12-04T09:42:53Z",
+      "it_jobs": 160,
+      "skipped": 740,
+      "new": 80,
+      "updated": 47,
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
-      "active": 582
+      "active": 660
     },
     "jobicy": {
       "name": "Jobicy",
@@ -47,23 +47,23 @@
       "fetched": 100,
       "it_jobs": 19,
       "skipped": 81,
-      "new": 19,
+      "new": 17,
       "updated": 0,
-      "last_success": "2026-12-04T09:42:53Z",
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
-      "active": 112
+      "active": 129
     },
     "himalayas": {
       "name": "Himalayas",
       "status": "ok",
-      "fetched": 385,
-      "it_jobs": 157,
-      "skipped": 228,
-      "new": 79,
+      "fetched": 391,
+      "it_jobs": 144,
+      "skipped": 247,
+      "new": 63,
       "updated": 0,
-      "last_success": "2026-12-04T09:42:53Z",
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
-      "active": 263
+      "active": 301
     },
     "manual": {
       "name": "Curated",
@@ -73,7 +73,7 @@
       "skipped": 0,
       "new": 0,
       "updated": 0,
-      "last_success": "2026-12-04T09:42:53Z",
+      "last_success": "2026-12-04T20:54:54Z",
       "error": null,
       "active": 0
     }
